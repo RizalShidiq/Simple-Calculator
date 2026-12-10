@@ -20,7 +20,7 @@ Aplikasi kalkulator berbasis web untuk perhitungan aritmetika dasar. Proyek ini 
 ## Struktur Proyek
 
 ```text
-.
+simple-calculator/
 ├── index.html   # Struktur halaman dan tombol kalkulator
 ├── style.css    # Styling tata letak, warna tombol, dan efek hover
 └── script.js    # Logika input, reset layar, dan perhitungan
