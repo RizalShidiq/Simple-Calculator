@@ -1,29 +1,31 @@
 # Kalkulator Sederhana
 
-Aplikasi kalkulator berbasis web untuk perhitungan aritmetika dasar. Proyek ini dibuat menggunakan HTML, CSS, dan JavaScript murni tanpa library eksternal.
+Aplikasi kalkulator berbasis web untuk perhitungan aritmetika dasar yang dibangun menggunakan HTML5, CSS3, dan Vanilla JavaScript tanpa library eksternal.
+
+🔗 **[Demo Langsung Aplikasi](https://simple-calculator-eta-peach.vercel.app)**
 
 ## Fitur
 
-- Operasi aritmetika dasar: penjumlahan (`+`), pengurangan (`-`), perkalian (`×`), dan pembagian (`÷`).
-- Dukungan angka desimal (`.`).
-- Tombol `C` untuk mengosongkan layar tampilan.
-- Layar tampilan bersifat `readonly` sehingga input hanya berasal dari tombol kalkulator.
-- Penanganan kesalahan otomatis yang menampilkan `Error` saat ekspresi matematika tidak valid.
-- Pembeda warna antar kategori tombol (angka, operator, hasil, dan reset) dengan efek hover.
+- Operasi aritmetika dasar (`+`, `-`, `×`, `÷`) dengan prioritas operator yang benar serta dukungan angka negatif dan desimal.
+- **Parser Ekspresi Aritmetika Aman (Tanpa `eval()`)**: Evaluasi dilakukan menggunakan *recursive-descent parser* kustom dengan normalisasi presisi *floating-point* (misalnya `0.1 + 0.2 = 0.3`) dan deteksi pembagian dengan nol.
+- **Dukungan Penuh Keyboard**: Input angka (`0-9`), desimal (`.`), operator (`+`, `-`, `*`, `/`), hitung (`Enter` / `=`), hapus satu karakter (`Backspace`), dan reset (`Escape` / `Delete`).
+- **Tombol Kontrol Lengkap**: Tombol `C` (reset) dan `DEL` (hapus satu karakter terakhir) dengan tata letak grid 4 kolom yang rapi dan indikator fokus aksesibel (`:focus-visible`).
+- **Validasi Input Otomatis**: Mencegah duplikasi titik desimal dalam satu angka dan menangani ekspresi tidak valid secara aman dengan menampilkan `Error`.
 
 ## Teknologi
 
-- **HTML5**: Struktur antarmuka layar dan grid tombol.
-- **CSS3**: Penataan tata letak dengan Flexbox dan CSS Grid (4 kolom) serta transisi hover.
-- **JavaScript (Vanilla)**: Manipulasi DOM, konversi simbol `×`/`÷` ke operator `*`/`/`, dan evaluasi ekspresi matematika.
+- **HTML5**: Struktur semantik dengan atribut `aria-label` dan `data-*` tanpa inline `onclick`.
+- **CSS3**: Flexbox, CSS Grid 4 kolom, `box-sizing: border-box`, dan status fokus aksesibel.
+- **Vanilla JavaScript (ES6+)**: *Event delegation*, dukungan keyboard, dan *recursive-descent arithmetic parser* tanpa `eval()`.
 
 ## Struktur Proyek
 
 ```text
-simple-calculator/
-├── index.html   # Struktur halaman dan tombol kalkulator
-├── style.css    # Styling tata letak, warna tombol, dan efek hover
-└── script.js    # Logika input, reset layar, dan perhitungan
+Simple-Calculator/
+├── index.html   # Struktur halaman, layar tampilan, dan grid tombol
+├── style.css    # Styling tata letak, warna kategori tombol, dan fokus aksesibel
+├── script.js    # Parser aritmetika aman, validasi input, event delegation, & keyboard handler
+└── README.md    # Dokumentasi proyek
 ```
 
 ## Cara Menjalankan
@@ -39,11 +41,3 @@ Proyek ini berjalan langsung di browser tanpa perlu instalasi dependensi atau pr
    cd Simple-Calculator
    ```
 3. Buka berkas `index.html` langsung di browser, atau jalankan lewat ekstensi **Live Server** di VS Code.
-
-## Rencana Pengembangan
-
-Beberapa hal yang bisa ditambahkan pada iterasi berikutnya:
-
-- Mengganti penggunaan `eval()` dengan parser ekspresi matematika sendiri agar lebih aman.
-- Menambahkan dukungan input dari keyboard (`0-9`, operator, `Enter`, `Backspace`, `Escape`).
-- Menambahkan tombol hapus satu karakter (`DEL`) dan riwayat perhitungan.
